@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EV Homes — Valet charging for EV owners</title>
+  <meta name="description" content="Valet pickup-and-return charging for EV owners without home charging. Transparent valet fee, station-rate electricity, screened drivers, and dual OTP handover.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+  <!-- Pure CSS motion control for the hero glass sculpture -->
+  <input class="sr-only glass-state" type="checkbox" id="glass-pause" aria-label="Pause glass sculpture motion">
+  <input class="sr-only nav-state" type="checkbox" id="nav-toggle" aria-label="Toggle navigation menu">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="EV Homes home">
+        <svg class="brand-mark" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+          <path d="M12 2.5v19M3.8 7.25l16.4 9.5M20.2 7.25l-16.4 9.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="12" cy="12" r="2.2" fill="#000"/>
+        </svg>
+        <span class="brand-text">EV HOMES</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#problem">Problem</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#book">Book</a>
+        <a href="#trust">Trust</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#pilot">Pilot</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#signin-modal" class="nav-signin">Sign in</a>
+        <a href="#book" class="pill-cta pill-cta--sm">
+          <span class="pill-cta__label">Book pickup</span>
+          <span class="pill-cta__icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none">
+              <path d="M4.5 11.5l7-7M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+        <label for="nav-toggle" class="hamburger" aria-label="Open menu">
+          <span></span>
+          <span></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Mobile drawer -->
+    <div class="mobile-nav">
+      <a href="#problem">Problem</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#book">Book a pickup</a>
+      <a href="#trust">Trust &amp; handover</a>
+      <a href="#pricing">Pricing &amp; economics</a>
+      <a href="#pilot">Pilot program</a>
+      <div class="mobile-nav__footer">
+        <a href="#signin-modal" class="btn-outline">Sign in</a>
+        <a href="#partner-modal" class="btn-outline">Partner with us</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO (CIRRU INSPIRED) ==================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="hero-badge__tag">Pilot</span>
+            <span class="hero-badge__text">Now testing 10 paid valet bookings</span>
+          </div>
+
+          <h1 class="hero-title">
+            Your EV,<br>
+            cleanly charged.
+          </h1>
+
+          <p class="hero-subtitle">
+            Valet pickup-and-return charging for apartment residents and busy EV owners.
+            See the flat valet fee upfront, pay station electricity at cost, and track every handover with a one-time code.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#book" class="pill-cta">
+              <span class="pill-cta__label">Book a pickup</span>
+              <span class="pill-cta__icon" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="13" height="13" fill="none">
+                  <path d="M4.5 11.5l7-7M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </a>
+            <a href="#pricing" class="btn-outline">See pricing</a>
+          </div>
+        </div>
+
+        <!-- 3D Iridescent Translucent Glass Sculpture (Pure HTML + CSS) -->
+        <div class="hero-visual" aria-label="Interactive translucent glass sculpture representing EV Homes valet charging modules">
+          <div class="sculpture-stage">
+            <!-- Soft ambient refraction glow -->
+            <div class="ambient-glow ambient-glow--violet" aria-hidden="true"></div>
+            <div class="ambient-glow ambient-glow--cyan" aria-hidden="true"></div>
+            <div class="ambient-glow ambient-glow--emerald" aria-hidden="true"></div>
+
+            <!-- Module 1: Violet-Blue Glass Clover/Pill (Left) -->
+            <div class="glass-cluster glass-cluster--violet" aria-hidden="true">
+              <div class="glass-body glass-body--back"></div>
+              <div class="glass-body glass-body--mid"></div>
+              <div class="glass-body glass-body--front">
+                <span class="glass-lobe glass-lobe--a"></span>
+                <span class="glass-lobe glass-lobe--b"></span>
+                <span class="glass-lobe glass-lobe--c"></span>
+                <span class="glass-core-ring"></span>
+                <span class="glass-spec glass-spec--1"></span>
+                <span class="glass-spec glass-spec--2"></span>
+              </div>
+            </div>
+
+            <!-- Module 2: Cyan-Aqua Glass Clover (Top Right) -->
+            <div class="glass-cluster glass-cluster--cyan" aria-hidden="true">
+              <div class="glass-body glass-body--back"></div>
+              <div class="glass-body glass-body--mid"></div>
+              <div class="glass-body glass-body--front">
+                <span class="glass-lobe glass-lobe--a"></span>
+                <span class="glass-lobe glass-lobe--b"></span>
+                <span class="glass-lobe glass-lobe--c"></span>
+                <span class="glass-core-ring"></span>
+                <span class="glass-spec glass-spec--1"></span>
+                <span class="glass-spec glass-spec--2"></span>
+              </div>
+            </div>
+
+            <!-- Module 3: Emerald-Teal Glass Pill (Bottom Right) -->
+            <div class="glass-cluster glass-cluster--emerald" aria-hidden="true">
+              <div class="glass-body glass-body--back"></div>
+              <div class="glass-body glass-body--mid"></div>
+              <div class="glass-body glass-body--front">
+                <span class="glass-lobe glass-lobe--a"></span>
+                <span class="glass-lobe glass-lobe--b"></span>
+                <span class="glass-core-ring"></span>
+                <span class="glass-spec glass-spec--1"></span>
+              </div>
+            </div>
+
+            <!-- Subtle floating glass specs -->
+            <span class="prism-dot prism-dot--1" aria-hidden="true"></span>
+            <span class="prism-dot prism-dot--2" aria-hidden="true"></span>
+            <span class="prism-dot prism-dot--3" aria-hidden="true"></span>
+          </div>
+
+          <label for="glass-pause" class="motion-toggle" title="Toggle glass motion">
+            <span class="motion-toggle__dot"></span>
+            <span class="motion-toggle__text--play">Live glass · Pause</span>
+            <span class="motion-toggle__text--pause">Paused · Resume</span>
+          </label>
+        </div>
+      </div>
+
+      <a href="#problem" class="scroll-cue" aria-label="Scroll to overview">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+          <path d="M8 3.2v9.6M4.2 9l3.8 3.8L11.8 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </section>
+
+    <!-- ==================== METRICS BAR ==================== -->
+    <section class="metrics-strip" aria-label="Service highlights">
+      <div class="container metrics-grid">
+        <div class="metric-item">
+          <span class="metric-value">₹199</span>
+          <span class="metric-label">Starting flat valet fee per booking</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-value">₹17.70<small>/kWh</small></span>
+          <span class="metric-label">Reference station rate, 0% markup</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-value">2× OTP</span>
+          <span class="metric-label">One-time code at pickup &amp; return</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-value">10</span>
+          <span class="metric-label">Paid bookings in pilot cohort</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROBLEM ==================== -->
+    <section class="section" id="problem">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">The problem</span>
+          <h2 class="section-title">Public charging takes time you don’t have.</h2>
+          <p class="section-desc">
+            EV Homes tests a simple pickup-and-return service so owners stay home or at work while their car gets charged.
+          </p>
+        </div>
+
+        <div class="card-grid card-grid--4">
+          <article class="glass-card">
+            <span class="card-index">01</span>
+            <h3 class="card-title">Station detours</h3>
+            <p class="card-copy">Public charging often means driving out to the station and waiting around until the session finishes.</p>
+          </article>
+
+          <article class="glass-card">
+            <span class="card-index">02</span>
+            <h3 class="card-title">Schedule friction</h3>
+            <p class="card-copy">Finding an uninterrupted charging window is hard to fit around work shifts, meetings, or daily errands.</p>
+          </article>
+
+          <article class="glass-card">
+            <span class="card-index">03</span>
+            <h3 class="card-title">No home charger</h3>
+            <p class="card-copy">For apartment residents and renters, installing a dedicated home charger may simply not be an option.</p>
+          </article>
+
+          <article class="glass-card glass-card--accent">
+            <span class="card-index">04</span>
+            <h3 class="card-title">The pilot solution</h3>
+            <p class="card-copy">EV Homes tests a trusted pickup-and-return valet service scoped to one service area first.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HOW IT WORKS ==================== -->
+    <section class="section section--bordered" id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">How it works</span>
+          <h2 class="section-title">EV Homes handles the charging trip.</h2>
+          <p class="section-desc">
+            Clear fees before you confirm, screened partner drivers, and electricity billed strictly at the public station rate.
+          </p>
+        </div>
+
+        <div class="card-grid card-grid--4">
+          <article class="step-card">
+            <div class="step-card__top">
+              <span class="step-pill">01</span>
+              <span class="step-line" aria-hidden="true"></span>
+            </div>
+            <h3 class="card-title">Book &amp; see the fee</h3>
+            <p class="card-copy">Choose your pickup window and target kWh. You see the flat valet fee upfront before confirming.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-card__top">
+              <span class="step-pill">02</span>
+              <span class="step-line" aria-hidden="true"></span>
+            </div>
+            <h3 class="card-title">Screened driver pickup</h3>
+            <p class="card-copy">An ID- and licence-verified driver from our local valet partner logs condition, odometer, and pickup OTP.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-card__top">
+              <span class="step-pill">03</span>
+              <span class="step-line" aria-hidden="true"></span>
+            </div>
+            <h3 class="card-title">Charge at station rate</h3>
+            <p class="card-copy">We take your EV to a compatible public charger. Charging electricity is billed at cost with zero percentage markup.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-card__top">
+              <span class="step-pill">04</span>
+              <span class="step-line" aria-hidden="true"></span>
+            </div>
+            <h3 class="card-title">Verified return</h3>
+            <p class="card-copy">Your car returns ready to drive with return OTP verification, final odometer log, and station receipt.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE MVP BOOKING CALCULATOR ==================== -->
+    <section class="section section--bordered" id="book">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Working MVP</span>
+          <h2 class="section-title">Book a valet pickup.</h2>
+          <p class="section-desc">
+            Select your charge target and valet tier to calculate your exact estimated total instantly—no hidden markups.
+          </p>
+        </div>
+
+        <!-- Pure CSS Interactive Booking & Calculator Wrapper -->
+        <div class="booking-mvp">
+          <!-- Radio controllers placed at sibling scope for pure CSS calculation -->
+          <input class="sr-only calc-kwh-15" type="radio" name="calc_kwh" id="kwh-15">
+          <input class="sr-only calc-kwh-20" type="radio" name="calc_kwh" id="kwh-20" checked>
+          <input class="sr-only calc-kwh-30" type="radio" name="calc_kwh" id="kwh-30">
+          <input class="sr-only calc-kwh-40" type="radio" name="calc_kwh" id="kwh-40">
+
+          <input class="sr-only calc-plan-199" type="radio" name="calc_plan" id="plan-199" checked>
+          <input class="sr-only calc-plan-249" type="radio" name="calc_plan" id="plan-249">
+          <input class="sr-only calc-plan-299" type="radio" name="calc_plan" id="plan-299">
+
+          <form class="booking-form glass-panel" action="#booking-confirmed" method="get">
+            <div class="form-section">
+              <div class="form-group-label">1. Target energy (billed at station rate · ₹17.70/kWh ref.)</div>
+              <div class="choice-grid choice-grid--4">
+                <label class="choice-pill kwh-label-15" for="kwh-15">
+                  <strong>15 kWh</strong>
+                  <span>~100 km</span>
+                </label>
+                <label class="choice-pill kwh-label-20" for="kwh-20">
+                  <strong>20 kWh</strong>
+                  <span>~135 km</span>
+                </label>
+                <label class="choice-pill kwh-label-30" for="kwh-30">
+                  <strong>30 kWh</strong>
+                  <span>~200 km</span>
+                </label>
+                <label class="choice-pill kwh-label-40" for="kwh-40">
+                  <strong>40 kWh</strong>
+                  <span>~270 km</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="form-group-label">2. Valet service tier</div>
+              <div class="choice-grid choice-grid--3">
+                <label class="choice-pill plan-label-199" for="plan-199">
+                  <span class="choice-pill__head">
+                    <strong>Today</strong>
+                    <em>₹199</em>
+                  </span>
+                  <span>Standard pilot pickup · 1.5h window</span>
+                </label>
+                <label class="choice-pill plan-label-249" for="plan-249">
+                  <span class="choice-pill__head">
+                    <strong>Batched</strong>
+                    <em>₹249</em>
+                  </span>
+                  <span>Apartment / office slot · 1h window</span>
+                </label>
+                <label class="choice-pill plan-label-299" for="plan-299">
+                  <span class="choice-pill__head">
+                    <strong>Priority</strong>
+                    <em>₹299</em>
+                  </span>
+                  <span>Dedicated valet slot · 1.5h window</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="form-group-label">3. Pickup &amp; vehicle details</div>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="owner-name">Full name</label>
+                  <input id="owner-name" name="name" type="text" placeholder="Aarav Mehta" required>
+                </div>
+                <div class="field">
+                  <label for="owner-phone">Mobile number</label>
+                  <input id="owner-phone" name="phone" type="tel" placeholder="+91 98765 43210" required>
+                </div>
+                <div class="field field--full">
+                  <label for="pickup-address">Apartment / office pickup address</label>
+                  <input id="pickup-address" name="address" type="text" placeholder="Tower B parking, Sector 48" required>
+                </div>
+                <div class="field">
+                  <label for="ev-model">EV model</label>
+                  <input id="ev-model" name="vehicle" type="text" placeholder="Tata Nexon EV / MG ZS EV" required>
+                </div>
+                <div class="field">
+                  <label for="connector">Connector type</label>
+                  <select id="connector" name="connector">
+                    <option value="CCS2">CCS2 (DC Fast)</option>
+                    <option value="Type 2">Type 2 (AC)</option>
+                    <option value="GB/T">GB/T</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="pickup-date">Pickup date</label>
+                  <input id="pickup-date" name="date" type="date" value="2026-12-24" required>
+                </div>
+                <div class="field">
+                  <label for="pickup-window">Preferred window</label>
+                  <select id="pickup-window" name="window">
+                    <option value="Morning (8–11 AM)">Morning · 8:00 – 11:00 AM</option>
+                    <option value="Midday (11 AM–3 PM)">Midday · 11:00 AM – 3:00 PM</option>
+                    <option value="Evening (3–7 PM)">Evening · 3:00 – 7:00 PM</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-footer">
+              <button type="submit" class="pill-cta pill-cta--button">
+                <span class="pill-cta__label">Confirm pickup request</span>
+                <span class="pill-cta__icon" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" width="13" height="13" fill="none">
+                    <path d="M4.5 11.5l7-7M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </button>
+              <span class="form-note">Pilot booking · Pay after confirmation</span>
+            </div>
+          </form>
+
+          <!-- Sticky Live Fare Receipt (Updates in Pure CSS) -->
+          <aside class="fare-summary glass-panel" aria-live="polite">
+            <div class="fare-summary__head">
+              <span class="status-chip"><span class="status-dot"></span>Live estimate</span>
+              <span class="fare-summary__tag">0% charging markup</span>
+            </div>
+
+            <h3 class="fare-summary__title">Transparent breakdown</h3>
+
+            <dl class="fare-rows">
+              <div class="fare-row">
+                <dt>
+                  Charging estimate
+                  <small class="val val-kwh-15">15 kWh × ₹17.70/kWh</small>
+                  <small class="val val-kwh-20">20 kWh × ₹17.70/kWh</small>
+                  <small class="val val-kwh-30">30 kWh × ₹17.70/kWh</small>
+                  <small class="val val-kwh-40">40 kWh × ₹17.70/kWh</small>
+                </dt>
+                <dd>
+                  <span class="val val-kwh-15">₹265.50</span>
+                  <span class="val val-kwh-20">₹354.00</span>
+                  <span class="val val-kwh-30">₹531.00</span>
+                  <span class="val val-kwh-40">₹708.00</span>
+                </dd>
+              </div>
+
+              <div class="fare-row">
+                <dt>
+                  Valet service fee
+                  <small class="val val-plan-199">Today tier · 1.5h slot</small>
+                  <small class="val val-plan-249">Batched tier · 1h slot</small>
+                  <small class="val val-plan-299">Priority tier · 1.5h slot</small>
+                </dt>
+                <dd>
+                  <span class="val val-plan-199">₹199.00</span>
+                  <span class="val val-plan-249">₹249.00</span>
+                  <span class="val val-plan-299">₹299.00</span>
+                </dd>
+              </div>
+
+              <div class="fare-row fare-row--subtle">
+                <dt>Station receipt markup</dt>
+                <dd class="accent-text">₹0.00</dd>
+              </div>
+            </dl>
+
+            <div class="fare-total">
+              <span>Estimated total</span>
+              <strong class="total-amount">
+                <span class="tot tot-15-199">₹464.50</span>
+                <span class="tot tot-15-249">₹514.50</span>
+                <span class="tot tot-15-299">₹564.50</span>
+                <span class="tot tot-20-199">₹553.00</span>
+                <span class="tot tot-20-249">₹603.00</span>
+                <span class="tot tot-20-299">₹653.00</span>
+                <span class="tot tot-30-199">₹730.00</span>
+                <span class="tot tot-30-249">₹780.00</span>
+                <span class="tot tot-30-299">₹830.00</span>
+                <span class="tot tot-40-199">₹907.00</span>
+                <span class="tot tot-40-249">₹957.00</span>
+                <span class="tot tot-40-299">₹1,007.00</span>
+              </strong>
+            </div>
+
+            <div class="fare-trust-list">
+              <div class="fare-trust-item">
+                <span class="check-dot" aria-hidden="true"></span>
+                ID &amp; licence verified driver assigned
+              </div>
+              <div class="fare-trust-item">
+                <span class="check-dot" aria-hidden="true"></span>
+                Odometer &amp; condition logged twice
+              </div>
+              <div class="fare-trust-item">
+                <span class="check-dot" aria-hidden="true"></span>
+                One-time code at pickup &amp; return
+              </div>
+            </div>
+
+            <p class="fare-footnote">
+              ₹17.70/kWh is the all-in reference rate (platform fee + 18% GST) from 3 of 4 sample receipts (12–19 Dec 2026); the fourth was ₹24.77. Final electricity is billed at actual station receipt.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TRUST, DRIVER OPS & LIVE TRIP PREVIEW ==================== -->
+    <section class="section section--bordered" id="trust">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Trust &amp; handover</span>
+          <h2 class="section-title">Every key handover, logged and verified.</h2>
+          <p class="section-desc">
+            Inspect how a live EV Homes booking moves from driver screening to dual OTP return.
+          </p>
+        </div>
+
+        <!-- Pure CSS Interactive Trip Stage Simulator -->
+        <div class="trip-sim glass-panel">
+          <input class="sr-only stage-r1" type="radio" name="trip_stage" id="stage-1">
+          <input class="sr-only stage-r2" type="radio" name="trip_stage" id="stage-2" checked>
+          <input class="sr-only stage-r3" type="radio" name="trip_stage" id="stage-3">
+          <input class="sr-only stage-r4" type="radio" name="trip_stage" id="stage-4">
+
+          <div class="trip-tabs" role="tablist" aria-label="Trip handover stages">
+            <label for="stage-1" class="trip-tab tab-1"><span>01</span> Driver screened</label>
+            <label for="stage-2" class="trip-tab tab-2"><span>02</span> Pickup OTP</label>
+            <label for="stage-3" class="trip-tab tab-3"><span>03</span> Charging</label>
+            <label for="stage-4" class="trip-tab tab-4"><span>04</span> Return OTP</label>
+          </div>
+
+          <div class="trip-panels">
+            <!-- Stage 1 -->
+            <div class="trip-panel panel-1">
+              <div class="trip-panel__main">
+                <span class="status-chip"><span class="status-dot"></span>Pre-booking verification</span>
+                <h3>Screened partner driver assigned</h3>
+                <p>Drivers come from a vetted local valet or fleet partner. Identity, driving licence, and insurance coverage are confirmed before any customer car is assigned.</p>
+                <div class="trip-meta">
+                  <div><span>Partner type</span><strong>Local valet fleet</strong></div>
+                  <div><span>Licence check</span><strong>Verified</strong></div>
+                  <div><span>Insurance</span><strong>Active transit cover</strong></div>
+                </div>
+              </div>
+              <div class="otp-box">
+                <span class="otp-box__label">Driver Readiness</span>
+                <div class="otp-code otp-code--text">READY</div>
+                <span class="otp-box__hint">Paid per completed booking</span>
+              </div>
+            </div>
+
+            <!-- Stage 2 -->
+            <div class="trip-panel panel-2">
+              <div class="trip-panel__main">
+                <span class="status-chip"><span class="status-dot"></span>Active handover</span>
+                <h3>Share pickup code only with your driver</h3>
+                <p>At your apartment gate or office bay, the driver walks around the car with you to record exterior condition, current odometer reading, and pickup timestamp.</p>
+                <div class="trip-meta">
+                  <div><span>Odometer in</span><strong>14,280 km</strong></div>
+                  <div><span>Condition log</span><strong>5/5 photos captured</strong></div>
+                  <div><span>Pickup time</span><strong>10:15 AM</strong></div>
+                </div>
+              </div>
+              <div class="otp-box">
+                <span class="otp-box__label">Pickup Handover OTP</span>
+                <div class="otp-code">4829</div>
+                <span class="otp-box__hint">One-time code · Expires on scan</span>
+              </div>
+            </div>
+
+            <!-- Stage 3 -->
+            <div class="trip-panel panel-3">
+              <div class="trip-panel__main">
+                <span class="status-chip status-chip--cyan"><span class="status-dot status-dot--cyan"></span>Charging in progress</span>
+                <h3>Connected to compatible public charger</h3>
+                <p>Trip status is shared throughout the session. Charging time and energy delivered are logged directly against the public station receipt with zero markup.</p>
+                <div class="trip-meta">
+                  <div><span>Energy target</span><strong>20.0 kWh</strong></div>
+                  <div><span>Station rate</span><strong>₹17.70/kWh</strong></div>
+                  <div><span>Est. return</span><strong>11:42 AM</strong></div>
+                </div>
+                <div class="charge-bar" aria-label="Charging progress 68%">
+                  <div class="charge-bar__fill"></div>
+                </div>
+              </div>
+              <div class="otp-box">
+                <span class="otp-box__label">Session Progress</span>
+                <div class="otp-code otp-code--cyan">68%</div>
+                <span class="otp-box__hint">13.6 / 20.0 kWh delivered</span>
+              </div>
+            </div>
+
+            <!-- Stage 4 -->
+            <div class="trip-panel panel-4">
+              <div class="trip-panel__main">
+                <span class="status-chip status-chip--emerald"><span class="status-dot status-dot--emerald"></span>Ready for return</span>
+                <h3>Confirm return OTP &amp; inspect your EV</h3>
+                <p>Verify your car’s return condition and odometer reading against the pickup record, then share the return code to close the booking and receive the final station receipt.</p>
+                <div class="trip-meta">
+                  <div><span>Odometer out</span><strong>14,289 km (+9 km)</strong></div>
+                  <div><span>Charging billed</span><strong>₹354.00 (at cost)</strong></div>
+                  <div><span>Total paid</span><strong>₹553.00</strong></div>
+                </div>
+              </div>
+              <div class="otp-box">
+                <span class="otp-box__label">Return Handover OTP</span>
+                <div class="otp-code otp-code--emerald">7391</div>
+                <span class="otp-box__hint">Closes trip &amp; logs receipt</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Driver ops & Trust pillars -->
+        <div class="card-grid card-grid--4 trust-grid">
+          <article class="glass-card">
+            <span class="card-index">Ops 01</span>
+            <h3 class="card-title">Fleet partner start</h3>
+            <p class="card-copy">Begin with drivers from a local valet or fleet partner instead of hiring a fixed full-time bench.</p>
+          </article>
+
+          <article class="glass-card">
+            <span class="card-index">Ops 02</span>
+            <h3 class="card-title">Identity &amp; licence</h3>
+            <p class="card-copy">Screen every driver’s ID and valid driving licence prior to assigning any customer vehicle.</p>
+          </article>
+
+          <article class="glass-card">
+            <span class="card-index">Ops 03</span>
+            <h3 class="card-title">Full trip audit log</h3>
+            <p class="card-copy">Log pickup time, charging duration, return time, odometer reading, and vehicle condition twice.</p>
+          </article>
+
+          <article class="glass-card">
+            <span class="card-index">Ops 04</span>
+            <h3 class="card-title">Transit insurance</h3>
+            <p class="card-copy">Confirm insurance coverage applies to customer vehicles while driven and parked by our valet.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PRICING & UNIT ECONOMICS ==================== -->
+    <section class="section section--bordered" id="pricing">
+      <div class="container">
+        <div class="section-head section-head--row">
+          <div>
+            <span class="section-eyebrow">Pricing &amp; math</span>
+            <h2 class="section-title">Simple fees. Open economics.</h2>
+            <p class="section-desc">Switch between the customer booking view and the pilot unit economics from our deck.</p>
+          </div>
+        </div>
+
+        <div class="pricing-switcher">
+          <input class="sr-only view-cust" type="radio" name="pricing_view" id="view-customer" checked>
+          <input class="sr-only view-econ" type="radio" name="pricing_view" id="view-economics">
+
+          <div class="segmented-control" role="tablist" aria-label="Pricing view">
+            <label for="view-customer" class="seg-tab seg-tab--cust">Customer booking example</label>
+            <label for="view-economics" class="seg-tab seg-tab--econ">Path to profit &amp; BMC</label>
+          </div>
+
+          <!-- View 1: Customer Example -->
+          <div class="pricing-view pricing-view--cust">
+            <div class="example-split">
+              <div class="glass-panel example-card">
+                <span class="example-card__eyebrow">Sample booking · 20 kWh</span>
+                <h3>What the customer pays</h3>
+                <dl class="ledger">
+                  <div>
+                    <dt>Charging: 20 kWh × ₹17.70/kWh</dt>
+                    <dd>₹354</dd>
+                  </div>
+                  <div>
+                    <dt>Flat valet service fee</dt>
+                    <dd>₹199</dd>
+                  </div>
+                  <div class="ledger__total">
+                    <dt>Total paid</dt>
+                    <dd>₹553</dd>
+                  </div>
+                </dl>
+                <p class="example-card__note">
+                  For ₹199 extra above the charging bill, EV Homes saves you the station drive and wait.
+                </p>
+              </div>
+
+              <div class="glass-panel example-card">
+                <span class="example-card__eyebrow">EV Homes booking math</span>
+                <h3>Why a flat valet fee matters</h3>
+                <dl class="ledger">
+                  <div>
+                    <dt>Valet service fee</dt>
+                    <dd>₹199.00</dd>
+                  </div>
+                  <div>
+                    <dt>Driver pay: 1.5h × ₹100/h</dt>
+                    <dd class="neg">−₹150.00</dd>
+                  </div>
+                  <div>
+                    <dt>Payment fee: 2% + GST on ₹553</dt>
+                    <dd class="neg">−₹13.05</dd>
+                  </div>
+                  <div class="ledger__total ledger__total--accent">
+                    <dt>Left per booking (before other costs)</dt>
+                    <dd>₹35.95</dd>
+                  </div>
+                </dl>
+                <p class="example-card__note">
+                  A 10% commission on a ₹354 charging bill is only ~₹35 — far below the assumed ₹150 driver cost.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- View 2: Path to Profit & Business Model Canvas -->
+          <div class="pricing-view pricing-view--econ">
+            <div class="glass-panel table-wrap">
+              <table class="econ-table">
+                <thead>
+                  <tr>
+                    <th>Per booking (20 kWh)</th>
+                    <th>Today</th>
+                    <th>Higher fee</th>
+                    <th>Batched</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Valet fee</td>
+                    <td>₹199</td>
+                    <td>₹299</td>
+                    <td>₹249</td>
+                  </tr>
+                  <tr>
+                    <td>Paid driver time</td>
+                    <td>1.5 h</td>
+                    <td>1.5 h</td>
+                    <td>1 h</td>
+                  </tr>
+                  <tr>
+                    <td>Driver cost</td>
+                    <td>₹150</td>
+                    <td>₹150</td>
+                    <td>₹100</td>
+                  </tr>
+                  <tr>
+                    <td>Payment fee (2% + GST)</td>
+                    <td>₹13.05</td>
+                    <td>₹15.41</td>
+                    <td>₹14.23</td>
+                  </tr>
+                  <tr class="econ-table__highlight">
+                    <td>Left per booking</td>
+                    <td>₹35.95</td>
+                    <td>₹133.59</td>
+                    <td>₹134.77</td>
+                  </tr>
+                  <tr>
+                    <td>Bookings to cover ₹15,000/month</td>
+                    <td>418</td>
+                    <td>113</td>
+                    <td>112</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p class="table-note">
+                To test in pilot: will customers pay ₹249–299, and can one driver batch multiple cars per shift (offices, apartment blocks)? ₹15,000 fixed cost, prices, and driver times are assumptions; excludes driver travel and GST on the fee.
+              </p>
+            </div>
+
+            <!-- Compact Business Model Canvas Strip -->
+            <div class="bmc-grid">
+              <div class="glass-card bmc-card">
+                <span class="card-index">Key Partners</span>
+                <ul>
+                  <li>Public charging operators</li>
+                  <li>Valet or driver partner</li>
+                  <li>Payment provider</li>
+                  <li>Insurance provider</li>
+                </ul>
+              </div>
+              <div class="glass-card bmc-card">
+                <span class="card-index">Key Activities &amp; Resources</span>
+                <ul>
+                  <li>Match bookings with screened drivers</li>
+                  <li>Collect, charge &amp; return vehicles</li>
+                  <li>Booking app, charger access &amp; insurance</li>
+                  <li>Support and refunds</li>
+                </ul>
+              </div>
+              <div class="glass-card bmc-card bmc-card--accent">
+                <span class="card-index">Value Proposition</span>
+                <ul>
+                  <li>Stay home or at work while your car charges</li>
+                  <li>Flat valet fee shown before booking</li>
+                  <li>Electricity billed strictly at station rate</li>
+                  <li>Dual OTP handover &amp; condition logs</li>
+                </ul>
+              </div>
+              <div class="glass-card bmc-card">
+                <span class="card-index">Customers &amp; Channels</span>
+                <ul>
+                  <li>EV owners without home charging</li>
+                  <li>Apartment residents &amp; busy city drivers</li>
+                  <li>Start in one focused service area</li>
+                  <li>Apartments, offices &amp; EV owner groups</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PILOT / OUR ASK ==================== -->
+    <section class="section section--bordered" id="pilot">
+      <div class="container">
+        <div class="pilot-banner glass-panel">
+          <div class="pilot-banner__content">
+            <span class="section-eyebrow">Our ask · Proposed pilot</span>
+            <h2 class="pilot-banner__title">10 paid bookings in one service area.</h2>
+            <p class="pilot-banner__desc">
+              We’re looking for introductions to a local valet operator and EV owners without home charging.
+              The pilot tracks delivery time, driver cost, repeat use, and willingness to pay to confirm price, insurance, and scale.
+            </p>
+            <div class="hero-actions">
+              <a href="#book" class="pill-cta">
+                <span class="pill-cta__label">Join as EV owner</span>
+                <span class="pill-cta__icon" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" width="13" height="13" fill="none">
+                    <path d="M4.5 11.5l7-7M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </a>
+              <a href="#partner-modal" class="btn-outline">Introduce a valet partner</a>
+            </div>
+          </div>
+
+          <div class="pilot-checklist">
+            <div class="pilot-stat">
+              <strong>01</strong>
+              <span>Measure real pickup, charging &amp; return time</span>
+            </div>
+            <div class="pilot-stat">
+              <strong>02</strong>
+              <span>Verify actual driver cost per completed trip</span>
+            </div>
+            <div class="pilot-stat">
+              <strong>03</strong>
+              <span>Test repeat usage &amp; ₹199–₹299 fee acceptance</span>
+            </div>
+            <div class="pilot-stat">
+              <strong>04</strong>
+              <span>Validate insurance coverage before scaling</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#top" class="brand">
+          <svg class="brand-mark" viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+            <path d="M12 2.5v19M3.8 7.25l16.4 9.5M20.2 7.25l-16.4 9.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="12" cy="12" r="2.2" fill="#000"/>
+          </svg>
+          <span class="brand-text">EV HOMES</span>
+        </a>
+        <p class="footer-copy">Valet charging for EV owners without home charging. Flat valet fee · Station rate electricity.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#problem">Problem</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#book">Book pickup</a>
+        <a href="#trust">Trust</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#pilot">Pilot</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 EV Homes · MVP Prototype (Pure HTML &amp; CSS)</span>
+      <span>₹17.70/kWh ref. from 3 of 4 receipts (12–19 Dec 2026); 4th was ₹24.77. Fees &amp; hours are pilot assumptions.</span>
+    </div>
+  </footer>
+
+  <!-- ==================== PURE CSS :target MODALS ==================== -->
+
+  <!-- Booking Confirmation Modal -->
+  <div id="booking-confirmed" class="modal" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title">
+    <a href="#book" class="modal__backdrop" aria-label="Close modal"></a>
+    <div class="modal__dialog glass-panel">
+      <a href="#book" class="modal__close" aria-label="Close confirmation">×</a>
+      <span class="status-chip status-chip--emerald"><span class="status-dot status-dot--emerald"></span>Request received</span>
+      <h3 id="booking-modal-title" class="modal__title">Your pilot pickup is queued.</h3>
+      <p class="modal__copy">
+        This pure HTML/CSS MVP has captured your booking flow. Next, a screened driver from our local valet partner confirms your slot, identity details, and arrival ETA.
+      </p>
+      <div class="modal-otp-grid">
+        <div class="otp-mini">
+          <span>Sample Pickup OTP</span>
+          <strong>4829</strong>
+        </div>
+        <div class="otp-mini">
+          <span>Sample Return OTP</span>
+          <strong>7391</strong>
+        </div>
+      </div>
+      <div class="modal-checklist">
+        <div>• Flat valet fee locked before dispatch</div>
+        <div>• Electricity billed strictly at public station receipt</div>
+        <div>• Odometer &amp; 5-point condition logged at both handovers</div>
+      </div>
+      <div class="modal__actions">
+        <a href="#trust" class="pill-cta pill-cta--sm">
+          <span class="pill-cta__label">Preview live trip</span>
+          <span class="pill-cta__icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none">
+              <path d="M4.5 11.5l7-7M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+        <a href="#book" class="btn-outline btn-outline--sm">Back to booking</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sign-in Modal -->
+  <div id="signin-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="signin-title">
+    <a href="#top" class="modal__backdrop" aria-label="Close modal"></a>
+    <div class="modal__dialog glass-panel">
+      <a href="#top" class="modal__close" aria-label="Close sign in">×</a>
+      <span class="section-eyebrow">Pilot access</span>
+      <h3 id="signin-title" class="modal__title">Sign in to EV Homes</h3>
+      <p class="modal__copy">Enter your pilot mobile number or email to check booking status and handover OTPs.</p>
+      <form class="modal-form" action="#top" method="get">
+        <div class="field">
+          <label for="login-id">Mobile or email</label>
+          <input id="login-id" type="text" placeholder="you@example.com" required>
+        </div>
+        <button type="submit" class="pill-cta pill-cta--button">
+          <span class="pill-cta__label">Continue with OTP</span>
+          <span class="pill-cta__icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none">
+              <path d="M4.5 11.5l7-7M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Partner Inquiry Modal -->
+  <div id="partner-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="partner-title">
+    <a href="#pilot" class="modal__backdrop" aria-label="Close modal"></a>
+    <div class="modal__dialog glass-panel">
+      <a href="#pilot" class="modal__close" aria-label="Close partner modal">×</a>
+      <span class="section-eyebrow">Partner inquiry</span>
+      <h3 id="partner-title" class="modal__title">Connect a valet operator or apartment</h3>
+      <p class="modal__copy">Help us kick off the 10-booking pilot in one service area.</p>
+      <form class="modal-form" action="#booking-confirmed" method="get">
+        <div class="field">
+          <label for="partner-name">Name / Organization</label>
+          <input id="partner-name" type="text" placeholder="City Valet Services / Greenview Apartments" required>
+        </div>
+        <div class="field">
+          <label for="partner-contact">Phone or email</label>
+          <input id="partner-contact" type="text" placeholder="ops@partner.com" required>
+        </div>
+        <div class="field">
+          <label for="partner-role">I can help with</label>
+          <select id="partner-role">
+            <option>Local valet / fleet drivers</option>
+            <option>Apartment complex / office parking access</option>
+            <option>Public charging station partner</option>
+            <option>Vehicle transit insurance</option>
+          </select>
+        </div>
+        <button type="submit" class="pill-cta pill-cta--button">
+          <span class="pill-cta__label">Send introduction</span>
+          <span class="pill-cta__icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none">
+              <path d="M4.5 11.5l7-7M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
